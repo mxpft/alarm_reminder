@@ -1015,20 +1015,35 @@ class _DiaryListPageState extends State<DiaryListPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
-                      dateText,
-                      key: ValueKey('diary-entry-date-${entry.id}'),
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1,
-                        fontWeight: FontWeight.w600,
-                        color: color,
+                    // 日期固定单行：列宽（46 - 右侧 8px 间距 = 38px）放不下
+                    // 「11.30」这种 5 个字符的日期时等比缩小字号，而不是折成
+                    // 「11.3 / 0」两行——折行会把下面的「今天/昨天」顶下去，
+                    // 与右侧圆点轴向错位。溢出时先缩字号，列宽与卡片宽度都不动。
+                    SizedBox(
+                      height: 15,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          dateText,
+                          key: ValueKey('diary-entry-date-${entry.id}'),
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: 1,
+                            fontWeight: FontWeight.w600,
+                            color: color,
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       _dayLabel(dt),
                       key: ValueKey('diary-entry-daylabel-${entry.id}'),
+                      maxLines: 1,
+                      softWrap: false,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

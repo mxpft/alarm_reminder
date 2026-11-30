@@ -71,6 +71,14 @@ void main() {
       find.byKey(const ValueKey('diary-entry-card-t1')),
     );
     expect(dateRect.right, lessThanOrEqualTo(dotRect.left - 2));
+    // 「MM.DD」5 个字符必须单行显示：折成两行会把「今天/昨天」顶下去，
+    // 与右侧圆点错位（列宽不够时只缩字号，不改列宽、不减卡片宽度）
+    expect(dateRect.height, lessThan(18), reason: '日期不得折行');
+    expect(
+      dateRect.center.dy,
+      closeTo(dotRect.center.dy, 1),
+      reason: '日期中线与圆点中心对齐',
+    );
     expect(dotRect.width, 11, reason: '圆点直径 11，比原来小一圈');
     expect(cardRect.left - dotRect.right, 3, reason: '圆点右边缘到卡片左边缘留 3px，不贴卡片');
 
